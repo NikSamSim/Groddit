@@ -2,31 +2,30 @@
 #define COMMENT_VOTING_H
 #include <stdio.h>
 #include <string.h>
-#include "../post/post.h"
+#include <stdlib.h>
+#include "../comment/comment.h"
+
+typedef struct tUserVoteNodeComment *UserVoteAddressComment;
+
+typedef struct tUserVoteNodeComment {
+    User *user;
+    int value; //1 upvote, -1 downvote
+    UserVoteAddressComment next;
+} UserVoteNodeComment;
 
 typedef struct
 {
-    Post *post;
-    int idx;
-    int upvote;
-    int downvote;
+    Comment* comment;
+    UserVoteAddressComment voters;
 } CommentVoting;
 
 //Konstruktor
-CommentVoting CreateVoteComment(Post *post, int idx);
+UserVoteAddressComment CreateVotedUser(User *user, int value);
 
-//Selektor
-const char* GetPostIdComment(const CommentVoting *vote);
+CommentVoting CreateVoteComment(Comment *comment);
 
-int GetUpvoteComment(CommentVoting vote);
+boolean HasUserVotedComment (CommentVoting vote, User *user);
 
-int GetDownvoteComment(CommentVoting vote);
-
-//Operasi
-void PrintVoteComment (CommentVoting vote);
-
-void UpvoteComment (CommentVoting *vote);
-
-void DownvoteComment (CommentVoting *vote);
+int findUserVoteComment (CommentVoting vote, User *user);
 
 #endif

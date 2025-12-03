@@ -61,6 +61,7 @@
     "stdio.h": "c",
     "boolean.h": "c",
     "mesinkarakter.h": "c",
-    "stdlib.h": "c"
+    "stdlib.h": "c",
+    "comment.h": "c"
   }
 }

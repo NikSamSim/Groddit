@@ -3,8 +3,10 @@
 
 #include <stdio.h>
 #include "../boolean.h"
+#include "../user/user.h"
 #include "../waktu/waktu.h"
 #include "../mesin_kata/mesinkata.h"
+#include "../user/user.h"
 
 #define POST_ID_MAX_LEN 16
 #define POST_AUTHOR_ID_MAX_LEN 16
@@ -21,6 +23,7 @@ typedef struct {
     Waktu created_at;
     int upvotes;
     int downvotes;
+    User* user;
 } Post;
 
 /**
@@ -37,6 +40,7 @@ void CreatePost(Post *p,
                 char *content,
                 Waktu created_at,
                 int upvotes,
-                int downvotes);
+                int downvotes,
+                User* user);
 
 #endif

@@ -2,49 +2,46 @@
 #include "CommentVoting.h"
 
 //Konstruktor
-CommentVoting CreateVoteComment (Post *post, int idx){
+UserVoteAddressComment CreateVotedUser (User *user, int value){
+    UserVoteAddressComment node = malloc(sizeof(UserVoteNodeComment));
+    if (node != NULL) {
+        node->user = user;
+        node->value = value;
+        node->next = NULL;
+    }
+    return node;
+}
+
+
+CommentVoting CreateVoteComment (Comment *comment){
     CommentVoting new_vote;
-    new_vote.post=post;
-    new_vote.idx=idx;
-    new_vote.upvote=0;
-    new_vote.downvote=0;
+
+    new_vote.comment=comment;
+    new_vote.voters=NULL;
+
     return new_vote;
 }
 
-
-//Selektor
-const char* GetPostIdComment (const CommentVoting *vote){
-    return vote->post->post_id;
+boolean HasUserVotedComment (CommentVoting vote, User *user){
+    UserVoteAddressComment p;
+    p=vote.voters;
+    while (p!=NULL){
+        if (p->user==user){
+            return true;
+        }
+        p=p->next;
+    }
+    return false;
 }
 
-int GetIDXComment (CommentVoting vote){
-    return vote.idx;
-}
-
-int GetUpvoteComment (CommentVoting vote){
-    return vote.upvote;
-}
-
-int GetDownvoteComment (CommentVoting vote){
-    return vote.downvote;
-}
-
-//Operasi
-void PrintVoteComment (CommentVoting vote){
-    printf("Post Id:%s\n",GetPostIdComment(&vote));
-    printf("Idx: %d\n", GetIDXComment(vote));
-    printf("Upvote: %d\n",GetUpvoteComment(vote));
-    printf("Downvote: %d\n",GetDownvoteComment(vote));
-}
-
-void UpvoteComment (CommentVoting *vote){
-    vote->upvote+=1;
-    //AddKarma(GetUserIDFromPostID(vote->post_id))
-    //operasi karma user dengan pencocokkan post_id terhadap user_id, post_id harus dimiliki hanya 1 user_id 
-}
-
-void DownvoteComment (CommentVoting *vote){
-    vote->downvote+=1;
-    //ReduceKarma(GetUserIDFromPostID(vote->post_id))
-    //operasi karma user dengan pencocokkan post_id terhadap user_id, post_id harus dimiliki hanya 1 user_id 
+int findUserVoteComment (CommentVoting vote, User *user){
+    UserVoteAddressComment p;
+    p=vote.voters;
+    while (p!=NULL){
+        if (p->user==user){
+            return p->value;
+        }
+        p=p->next;
+    }
+    return 0;
 }

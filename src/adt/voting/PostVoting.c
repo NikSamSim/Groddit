@@ -1,12 +1,24 @@
 #include <stdio.h>
 #include "PostVoting.h"
+#include <stdlib.h>
 
 //Konstruktor
+UserVoteAddressPost CreateVotedUser (User *user, int value){
+    UserVoteAddressPost node = malloc(sizeof(UserVoteNodePost));
+    if (node != NULL) {
+        node->user = user;
+        node->value = value;
+        node->next = NULL;
+    }
+    return node;
+}
+
 PostVoting CreateVotePost (Post *post){
     PostVoting new_vote;
+
     new_vote.post=post;
-    new_vote.upvote=0;
-    new_vote.downvote=0;
+    new_vote.voters=NULL;
+
     return new_vote;
 }
 
@@ -16,30 +28,27 @@ const char* GetPostIdPost (const PostVoting *vote){
     return vote->post->post_id;
 }
 
-int GetUpvotePost (PostVoting vote){
-    return vote.upvote;
+
+boolean HasUserVotedPost (PostVoting vote, User *user){
+    UserVoteAddressPost p;
+    p=vote.voters;
+    while (p!=NULL){
+        if (p->user==user){
+            return true;
+        }
+        p=p->next;
+    }
+    return false;
 }
 
-int GetDownvotePost (PostVoting vote){
-    return vote.downvote;
+int findUserVotePost (PostVoting vote, User *user){
+    UserVoteAddressPost p;
+    p=vote.voters;
+    while (p!=NULL){
+        if (p->user==user){
+            return p->value;
+        }
+        p=p->next;
+    }
+    return 0;
 }
-
-//Operasi
-void PrintVotePost (PostVoting vote){
-    printf("Post Id:%s\n",GetPostIdPost(&vote));
-    printf("Upvote: %d\n",GetUpvotePost(vote));
-    printf("Downvote: %d\n",GetDownvotePost(vote));
-}
-
-void UpvotePost (PostVoting *vote){
-    vote->upvote+=1;
-    //AddKarma(GetUserIDFromPostID(vote->post_id))
-    //operasi karma user dengan pencocokkan post_id terhadap user_id, post_id harus dimiliki hanya 1 user_id 
-}
-
-void DownvotePost (PostVoting *vote){
-    vote->downvote+=1;
-    //ReduceKarma(GetUserIDFromPostID(vote->post_id))
-    //operasi karma user dengan pencocokkan post_id terhadap user_id, post_id harus dimiliki hanya 1 user_id 
-}
-
