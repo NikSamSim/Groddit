@@ -22,7 +22,7 @@ void CreateSubgrodditCommand(ListSubgroddit* LS, char* name){
     Subgroddit newSg = CreateSubgroddit(subgrodditID, name);
     ListSubgrodditPushBack(LS, newSg);
 
-    printf("Subgroddit r/algorithms berhasil dibuat!\n");
+    printf("Subgroddit %s berhasil dibuat!\n", name);
     printf("Kamu dapat mulai membuat post di dalamnya dengan perintah POST.\n");
 }
 
@@ -70,10 +70,11 @@ void ViewSubgrodditCommand(ListSubgroddit LS, ListUser LU, char* name, char* mod
 
 
     ListPost sortedPosts = SortListPost(posts, mode, order);
+    NodePost* post = sortedPosts.front;
     for (int i = 1; i <= sortedPosts.length; i++){
-        Post post = sortedPosts.front->info;
-        char* authorName = FindUsernameById(LU, post.author_id);
-        printf("%d. [%s] %s (%d↑ / %d↓) - oleh %s\n", i, post.post_id, post.title, post.upvotes, post.downvotes, authorName);
+        char* authorName = FindUsernameById(LU, post->info.author_id);
+        printf("%d. [%s] %s (%d↑ / %d↓) - oleh %s\n", i, post->info.post_id, post->info.title, post->info.upvotes, post->info.downvotes, authorName);
+        post = post->next;
     }
 
     printf("═════════════════════════════════════════\n\n");
@@ -219,6 +220,12 @@ ListPost SortListPost(ListPost posts, char* mode, char* order){
             }
             lptr = ptr;
         } while (swapped);
+    }
+
+    NodePost* ptest = newPosts.front;
+    while (ptest != NULL){
+        printf("%s\n", ptest->info.post_id);
+        ptest = ptest->next;
     }
     return newPosts;
 }
