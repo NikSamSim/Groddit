@@ -17,7 +17,8 @@ void CreateSubgrodditCommand(ListSubgroddit* LS, char* name){
         return;
     }
 
-    char* subgrodditID = GenerateNextSubgrodditID(*LS);
+    char subgrodditID[MAX_SUBGRODDIT_ID];
+    GenerateNextSubgrodditID(*LS, subgrodditID);
     CreateSubgroddit(subgrodditID, name);
     printf("Subgroddit r/algorithms berhasil dibuat!\n");
     printf("Kamu dapat mulai membuat post di dalamnya dengan perintah POST.\n");
@@ -77,6 +78,7 @@ void ViewSubgrodditCommand(ListSubgroddit LS, ListUser LU, char* name, char* mod
 
     printf("═════════════════════════════════════════\n\n");
     printf("Gunakan VIEW_POST <ID> untuk melihat detail postingan.\n");
+    ListPostFree(&sortedPosts);
 }
 
 void HandleCreateSubgrodditCommand(ListSubgroddit* LS){
@@ -129,11 +131,9 @@ Subgroddit* SearchSubgrodditName(char* name, ListSubgroddit LS){
     return NULL;
 }
 
-char* GenerateNextSubgrodditID(ListSubgroddit LS){
+void GenerateNextSubgrodditID(ListSubgroddit LS, char* buffer){
     int idNum = ListSubgrodditLength(LS) + 1;
-    char newID[MAX_SUBGRODDIT_ID];
-    sprintf(newID, "S%03d", idNum);
-    return newID;
+    sprintf(buffer, "S%03d", idNum);
 }
 
 char* FindUsernameById(ListUser LU, char* targetid){
@@ -153,7 +153,9 @@ ListPost SortListPost(ListPost posts, char* mode, char* order){
     NodePost* p = posts.front;
     
     while (p != NULL){
-        ListPostPushBack(&newPosts, p->info);
+        Post tmp;
+        CreatePost(&tmp, p->info.post_id, p->info.subgroddit_id, p->info.author_id, p->info.title, p->info.content, p->info.created_at, p->info.upvotes, p->info.downvotes);
+        ListPostPushBack(&newPosts, tmp);
         p = p->next;
     }
 
@@ -202,10 +204,10 @@ ListPost SortListPost(ListPost posts, char* mode, char* order){
                 Waktu timeCur = ptr->info.created_at;
                 Waktu timeNext = ptr->next->info.created_at;
                 if (isIncr){
-                    if (CompareWaktu(timeCur, timeNext) == -1) isIncr = true;
+                    if (CompareWaktu(timeCur, timeNext) == -1) swap = true;
                 }
                 else{
-                    if (CompareWaktu(timeCur, timeNext) == 1) isIncr = true;
+                    if (CompareWaktu(timeCur, timeNext) == 1) swap = true;
                 }
                 if (swap) {
                     Post temp = ptr->info;

@@ -12,7 +12,7 @@ void HandleViewSubgrodditCommand(ListSubgroddit* LS, ListUser* LU);
 
 Subgroddit* SearchSubgrodditName(char* name, ListSubgroddit LS);
 
-char* GenerateNextSubgrodditID(ListSubgroddit LS);
+void GenerateNextSubgrodditID(ListSubgroddit LS, char* buffer);
 
 char* FindUsernameById(ListUser LU, char* id);
 
