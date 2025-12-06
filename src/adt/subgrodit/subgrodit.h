@@ -5,7 +5,7 @@
 #include "../list_berkait/linked_list_post.h"
 #include "../user/user.h"
 
-#define MAX_SUBGRODDIT_ID 8
+#define MAX_SUBGRODDIT_ID 16
 #define MAX_SUBGRODDIT_NAME_LEN 256
 
 typedef struct Subgroddit{

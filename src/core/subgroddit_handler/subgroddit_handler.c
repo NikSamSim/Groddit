@@ -26,7 +26,7 @@ void CreateSubgrodditCommand(ListSubgroddit* LS, char* name){
 
 void ViewSubgrodditCommand(ListSubgroddit LS, ListUser LU, char* name, char* mode, char* order){
     Subgroddit* sg = SearchSubgrodditName(name, LS);
-    const char *arrowDisplay;
+    char arrowDisplay;
     if (sg == NULL){
         printf("Subgroddit %s belum ditemukan!\nGunakan perintah CREATE_SUBGRODDIT untuk membuatnya terlebih dahulu.\n", name);
         return;
@@ -132,7 +132,7 @@ Subgroddit* SearchSubgrodditName(char* name, ListSubgroddit LS){
 char* GenerateNextSubgrodditID(ListSubgroddit LS){
     int idNum = ListSubgrodditLength(LS) + 1;
     char newID[MAX_SUBGRODDIT_ID];
-    sprintf(newID, "%d", idNum);
+    sprintf(newID, "S%03d", idNum);
     return newID;
 }
 
