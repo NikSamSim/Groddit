@@ -9,7 +9,8 @@
 #include "../../adt/comment_tree/comment_tree.h"
 #include "../../adt/graph/graph_social.h"
 #include "../../adt/comment/comment.h"
+#include "../../adt/voting/voting.h"
 
-void Load(char *folderName, ListUser *users, ListSubgroddit *subgroddits, ListKomentar *komentar, ListManager *manager, SocialGraph *social);
+void Load(char *folderName, ListUser *users, ListSubgroddit *subgroddits, ListKomentar *komentar, ListManager *manager, SocialGraph *social, ListVote *votes);
 
 #endif

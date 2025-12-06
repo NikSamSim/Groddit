@@ -9,6 +9,7 @@
 #include "adt/post_comment/post_comment_manager.h"
 #include "adt/comment_tree/list_komentar.h"
 #include "adt/graph/graph_social.h"
+#include "adt/voting/voting.h"
 
 int main() {
     ListUser daftarUser = ListUserCreate();
@@ -18,6 +19,8 @@ int main() {
     ListManager commentManager = ListManagerCreate();
     SocialGraph socialGraph;
     CreateSocialGraph(&socialGraph);
+    ListVote daftarVote;
+    CreateListVote(&daftarVote);
     
     User *currentUser = NULL;
 
@@ -27,7 +30,7 @@ int main() {
 
     while(1) {
         printf(">> ");
-        InputCommand(&daftarSubgroddit, &commentManager, &daftarKomentar, &currentUser, &daftarUser, &socialGraph);
+        InputCommand(&daftarSubgroddit, &commentManager, &daftarKomentar, &currentUser, &daftarUser, &socialGraph, &daftarVote);
     }
 
     return 0;

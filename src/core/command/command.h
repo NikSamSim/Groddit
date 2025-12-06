@@ -13,6 +13,7 @@
 #include "../social_handler/social_handler.h"
 #include "../subgroddit_handler/subgroddit_handler.h"
 #include "../help_handler/help_handler.h"
+#include "../../adt/voting/voting_handler.h"
 
 typedef enum {
     REGISTER,
@@ -45,6 +46,6 @@ typedef enum {
 
 command_state FindState(Word perintah);
 
-void InputCommand(ListSubgroddit *LS, ListManager *PM, ListKomentar *LK, User **currentUser, ListUser *LU, SocialGraph *SG, ListPost *LP);
+void InputCommand(ListSubgroddit *LS, ListManager *PM, ListKomentar *LK, User **currentUser, ListUser *LU, SocialGraph *SG, ListVote *LV);
 
 #endif

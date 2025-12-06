@@ -261,7 +261,58 @@ static void LoadSocial(char *path, SocialGraph *G, ListUser *users) {
     printf("Berhasil memuat %d hubungan sosial dari %s\n", count, path);
 }
 
-void Load(char *folderName, ListUser *users, ListSubgroddit *subgroddits, ListKomentar *komentar, ListManager *manager,SocialGraph *social) {
+static void LoadVoting(char *path, ListVote *LV) {
+    START_FILE(path);
+
+    if (EOP) {
+        printf("File voting.csv tidak ditemukan atau kosong di %s.\n", path);
+        return;
+    }
+
+    // Lewati Header
+    while (currentChar != '\n' && !EOP) ADV_FILE();
+    ADV_FILE();
+
+    int votesLoaded = 0;
+    while (!EOP) {
+        ADVWORD_CSV();
+        if (EndWord) break;
+
+        // 1. User ID
+        char *user_id = WordToString(currentWord);
+
+        // 2. Target Type (POST / COMMENT)
+        ADVWORD_CSV();
+        char *type_str = WordToString(currentWord);
+        TargetType t_type;
+        // Manual compare atau pakai strcmp
+        if (type_str[0] == 'P') t_type = VOTE_POST;
+        else t_type = VOTE_COMMENT;
+
+        // 3. Target ID
+        ADVWORD_CSV();
+        char *target_id = WordToString(currentWord);
+
+        // 4. Vote Type (UPVOTE / DOWNVOTE)
+        ADVWORD_CSV();
+        char *vote_str = WordToString(currentWord);
+        VoteType v_type;
+        if (vote_str[0] == 'U') v_type = VOTE_UP;
+        else v_type = VOTE_DOWN;
+
+        // --- MASUKKAN KE VOTE MANAGER ---
+        AddVote(LV, user_id, target_id, t_type, v_type);
+
+        free(user_id);
+        free(type_str);
+        free(target_id);
+        free(vote_str);
+        votesLoaded++;
+    }
+    printf("Berhasil memuat %d riwayat voting dari %s\n", votesLoaded, path);
+}
+
+void Load(char *folderName, ListUser *users, ListSubgroddit *subgroddits, ListKomentar *komentar, ListManager *manager,SocialGraph *social, ListVote *votes) {
     char path[512];
 
     ConcatPath(path, folderName, "user.csv");
@@ -278,6 +329,9 @@ void Load(char *folderName, ListUser *users, ListSubgroddit *subgroddits, ListKo
     
     ConcatPath(path, folderName, "social.csv");
     LoadSocial(path, social, users);
+
+    ConcatPath(path, folderName, "voting.csv");
+    LoadVoting(path, votes);
 
     printf("Proses Load selesai!\n");
 }

@@ -15,10 +15,10 @@ command_state FindState(Word command) {
     if (isWordStrEqual(command, "DELETE_COMMENT")) return DELETE_COMMENT;
     if (isWordStrEqual(command, "UPVOTE_POST")) return UPVOTE_POST;
     if (isWordStrEqual(command, "DOWNVOTE_POST")) return DOWNVOTE_POST;
-    if (isWordStrEqual(command, "UNDO_VOTE_POST")) return UNDOVOTE_POST;
+    if (isWordStrEqual(command, "UNDOVOTE_POST")) return UNDOVOTE_POST;
     if (isWordStrEqual(command, "UPVOTE_COMMENT")) return UPVOTE_COMMENT;
     if (isWordStrEqual(command, "DOWNVOTE_COMMENT")) return DOWNVOTE_COMMENT;
-    if (isWordStrEqual(command, "UNDO_VOTE_COMMENT")) return UNDOVOTE_COMMENT;
+    if (isWordStrEqual(command, "UNDOVOTE_COMMENT")) return UNDOVOTE_COMMENT;
     if (isWordStrEqual(command, "FOLLOW")) return FOLLOW;
     if (isWordStrEqual(command, "UNFOLLOW")) return UNFOLLOW;
     if (isWordStrEqual(command, "FOLLOWERS")) return FOLLOWERS;
@@ -40,7 +40,7 @@ static User *GetUserPointerByIndex(ListUser *LU, int idx) {
     return &(p->info);
 }
 
-void InputCommand(ListSubgroddit *LS, ListManager *PM, ListKomentar *LK, User **currUser, ListUser *LU, SocialGraph *SG, ListPost *LP) {
+void InputCommand(ListSubgroddit *LS, ListManager *PM, ListKomentar *LK, User **currUser, ListUser *LU, SocialGraph *SG, ListVote *LV) {
     STARTWORD();
     command_state now_command = FindState(currentWord);
 
@@ -99,7 +99,7 @@ void InputCommand(ListSubgroddit *LS, ListManager *PM, ListKomentar *LK, User **
                     printf("Masukkan nama folder yang hendak dimuat: ");
                     STARTWORD();
                     char *folderName = WordToString(currentWord);
-                    Load(folderName, LU, LS, LK, PM, SG);
+                    Load(folderName, LU, LS, LK, PM, SG, LV);
                     free(folderName);
                 }
             }
@@ -111,22 +111,25 @@ void InputCommand(ListSubgroddit *LS, ListManager *PM, ListKomentar *LK, User **
             HandleViewSubgrodditCommand(LS, LU);
             break;
         case UPVOTE_POST:
-            HandleUpvotePostCommand(LP, LU, *currUser);
+            HandleUpvotePost(LS, LV, LU, *currUser);
             break;
+
         case DOWNVOTE_POST:
-            HandleDownvotePostCommand(LP, LU, *currUser);
+            HandleDownvotePost(LS, LV, LU, *currUser);
             break;
+
         case UNDOVOTE_POST:
-            HandleUndovotePostCommand(LP, LU, *currUser);
+            HandleUndoVotePost(LS, LV, LU, *currUser);
+            break;
             break;
         case UPVOTE_COMMENT:
-            HandleUpvoteCommentCommand(LK, LU, *currUser);
+            HandleUpvoteComment(LS, LK, LV, LU, currUser);
             break;
         case DOWNVOTE_COMMENT:
-            HandleDownvoteCommentCommand(LK, LU, *currUser);
+            HandleDownvoteComment(LS, LK, LV, LU, currUser);
             break;
         case UNDOVOTE_COMMENT:
-            HandleUndovoteCommentCommand(LK, LU, *currUser);
+            HandleUndoVoteComment(LS, LK, LV, LU, currUser);
             break;
         case FOLLOW:
             HandleFollowCommand(LU, SG);
