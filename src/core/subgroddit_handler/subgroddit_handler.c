@@ -73,7 +73,14 @@ void ViewSubgrodditCommand(ListSubgroddit LS, ListUser LU, char* name, char* mod
     NodePost* post = sortedPosts.front;
     for (int i = 1; i <= sortedPosts.length; i++){
         char* authorName = FindUsernameById(LU, post->info.author_id);
-        printf("%d. [%s] %s (%d↑ / %d↓) - oleh %s\n", i, post->info.post_id, post->info.title, post->info.upvotes, post->info.downvotes, authorName);
+        if (isStrEqual(mode, "HOT")){
+            printf("%d. [%s] %s (%d↑ / %d↓) - oleh %s\n", i, post->info.post_id, post->info.title, post->info.upvotes, post->info.downvotes, authorName);
+        }
+        else{
+            char postTime[16];
+            WaktuToString(post->info.created_at, postTime);
+            printf("%d. [%s] %s (%s) - oleh %s\n", i, post->info.post_id, post->info.title, postTime, authorName);
+        }
         post = post->next;
     }
 
@@ -224,7 +231,6 @@ ListPost SortListPost(ListPost posts, char* mode, char* order){
 
     NodePost* ptest = newPosts.front;
     while (ptest != NULL){
-        printf("%s\n", ptest->info.post_id);
         ptest = ptest->next;
     }
     return newPosts;
