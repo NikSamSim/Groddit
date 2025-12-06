@@ -19,7 +19,9 @@ void CreateSubgrodditCommand(ListSubgroddit* LS, char* name){
 
     char subgrodditID[MAX_SUBGRODDIT_ID];
     GenerateNextSubgrodditID(*LS, subgrodditID);
-    CreateSubgroddit(subgrodditID, name);
+    Subgroddit newSg = CreateSubgroddit(subgrodditID, name);
+    ListSubgrodditPushBack(LS, newSg);
+
     printf("Subgroddit r/algorithms berhasil dibuat!\n");
     printf("Kamu dapat mulai membuat post di dalamnya dengan perintah POST.\n");
 }
@@ -27,7 +29,6 @@ void CreateSubgrodditCommand(ListSubgroddit* LS, char* name){
 
 void ViewSubgrodditCommand(ListSubgroddit LS, ListUser LU, char* name, char* mode, char* order){
     Subgroddit* sg = SearchSubgrodditName(name, LS);
-    char arrowDisplay;
     if (sg == NULL){
         printf("Subgroddit %s belum ditemukan!\nGunakan perintah CREATE_SUBGRODDIT untuk membuatnya terlebih dahulu.\n", name);
         return;
@@ -35,7 +36,6 @@ void ViewSubgrodditCommand(ListSubgroddit LS, ListUser LU, char* name, char* mod
 
     ListPost posts = sg->posts;
     if (isStrEqual(order, "INCR")){
-        arrowDisplay = '^';
         if (isStrEqual(mode, "HOT")){
 
         }
@@ -48,7 +48,6 @@ void ViewSubgrodditCommand(ListSubgroddit LS, ListUser LU, char* name, char* mod
         }
     }
     else if (isStrEqual(order, "DECR")){
-        arrowDisplay = 'v';
         if (isStrEqual(mode, "HOT")){
 
         }
@@ -65,7 +64,8 @@ void ViewSubgrodditCommand(ListSubgroddit LS, ListUser LU, char* name, char* mod
         return;
     }
     printf("═════════════════════════════════════════\n");
-    printf("Subgroddit: %s (sorted by %s %c)\n", name, mode, arrowDisplay);
+    if (isStrEqual(order, "DECR")) printf("Subgroddit: %s (sorted by %s ↓)\n", name, mode);
+    else printf("Subgroddit: %s (sorted by %s ↑)\n", name, mode);
     printf("═════════════════════════════════════════\n");
 
 
@@ -73,7 +73,7 @@ void ViewSubgrodditCommand(ListSubgroddit LS, ListUser LU, char* name, char* mod
     for (int i = 1; i <= sortedPosts.length; i++){
         Post post = sortedPosts.front->info;
         char* authorName = FindUsernameById(LU, post.author_id);
-        printf("%d. [%s] %s (%d^ / %dv) - oleh %s\n", i, post.post_id, post.title, post.upvotes, post.downvotes, authorName);
+        printf("%d. [%s] %s (%d↑ / %d↓) - oleh %s\n", i, post.post_id, post.title, post.upvotes, post.downvotes, authorName);
     }
 
     printf("═════════════════════════════════════════\n\n");
