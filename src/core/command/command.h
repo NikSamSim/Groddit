@@ -45,6 +45,6 @@ typedef enum {
 
 command_state FindState(Word perintah);
 
-void InputCommand(ListSubgroddit *LS, ListManager *PM, ListKomentar *LK, User **currentUser, ListUser *LU, SocialGraph *SG);
+void InputCommand(ListSubgroddit *LS, ListManager *PM, ListKomentar *LK, User **currentUser, ListUser *LU, SocialGraph *SG, ListPost *LP);
 
 #endif

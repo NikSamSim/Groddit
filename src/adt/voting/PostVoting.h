@@ -6,7 +6,7 @@
 #include "../boolean.h"
 #include "../list_berkait/linked_list_user.h"
 #include "../list_berkait/linked_list_post.h"
-#include "../mesin_karakter/mesinkarakter.h"
+#include "../mesin_kata/mesinkata.h"
 
 typedef struct tUserVoteNodePost *UserVoteAddressPost;
 
@@ -16,28 +16,30 @@ typedef struct tUserVoteNodePost {
     UserVoteAddressPost next;
 } UserVoteNodePost;
 
-typedef struct
-{
+typedef struct {
     char author_id[MAX_USER_ID];
     char id_post[POST_ID_MAX_LEN];
     UserVoteAddressPost voters; 
 } PostVoting;
 
-//Konstruktor
-UserVoteAddressPost CreateVotedUser(User *user, int value);
-
-PostVoting CreateVotePost(char* author_id, char* id_post);
+// Konstruktor
+UserVoteAddressPost CreateVotedUserPost(User *user, int value);
+PostVoting CreateVotePost(char *author_id, char *id_post);
 
 //Operator
-boolean HasUserVotedPost (PostVoting vote, User *user);
+boolean HasUserVotedPost(PostVoting vote, User *user);
+int findUserVotePost(PostVoting vote, User *user);
 
-int findUserVotePost (PostVoting vote, User *user);
+void upvotePost(PostVoting *vote, User *user, ListUser L, ListPost P);
 
-void upvotePost (PostVoting *vote, User *user, ListUser L, ListPost P);
-
-void downvotePost (PostVoting *vote, User *user, ListUser L, ListPost P);
+void downvotePost(PostVoting *vote, User *user, ListUser L, ListPost P);
 
 void undovotePost(PostVoting *vote, User *user, ListUser L, ListPost P);
 
-#endif
+void HandleUpvotePostCommand(ListPost *LP, ListUser *LU, User *currUser);
 
+void HandleDownvotePostCommand(ListPost *LP, ListUser *LU, User *currUser);
+
+void HandleUndovotePostCommand(ListPost *LP, ListUser *LU, User *currUser);
+
+#endif

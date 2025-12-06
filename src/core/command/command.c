@@ -40,7 +40,7 @@ static User *GetUserPointerByIndex(ListUser *LU, int idx) {
     return &(p->info);
 }
 
-void InputCommand(ListSubgroddit *LS, ListManager *PM, ListKomentar *LK, User **currUser, ListUser *LU, SocialGraph *SG) {
+void InputCommand(ListSubgroddit *LS, ListManager *PM, ListKomentar *LK, User **currUser, ListUser *LU, SocialGraph *SG, ListPost *LP) {
     STARTWORD();
     command_state now_command = FindState(currentWord);
 
@@ -107,11 +107,23 @@ void InputCommand(ListSubgroddit *LS, ListManager *PM, ListKomentar *LK, User **
         case CREATE_SUBGRODDIT:
         case VIEW_SUBGRODDIT:
         case UPVOTE_POST:
+            HandleUpvotePostCommand(LP, LU, *currUser);
+            break;
         case DOWNVOTE_POST:
+            HandleDownvotePostCommand(LP, LU, *currUser);
+            break;
         case UNDOVOTE_POST:
+            HandleUndovotePostCommand(LP, LU, *currUser);
+            break;
         case UPVOTE_COMMENT:
+            HandleUpvoteCommentCommand(LK, LU, *currUser);
+            break;
         case DOWNVOTE_COMMENT:
+            HandleDownvoteCommentCommand(LK, LU, *currUser);
+            break;
         case UNDOVOTE_COMMENT:
+            HandleUndovoteCommentCommand(LK, LU, *currUser);
+            break;
         case FOLLOW:
             HandleFollowCommand(LU, SG);
             break;
